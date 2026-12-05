@@ -65,6 +65,21 @@ module.exports = requireAuth(async (req, res) => {
       if (b.kind === 'parent') {
         const children = await validChildren(mid, b.studentIds);
         if (!children) { res.status(400).json({ error: 'Choose at least one of their children.' }); return; }
+        // The username may belong to an old parent login whose children have all been deleted
+        // (e.g. a child removed and added again): nobody can use it, so it's taken over —
+        // new password, these children, anyone still signed in to it signed out.
+        const { rows: old } = await query(
+          `SELECT u.* FROM users u WHERE u.madrasah_id = $1 AND u.login = $2 AND u.role = 'parent'
+             AND NOT EXISTS (SELECT 1 FROM parent_students ps JOIN students s ON s.id = ps.student_id AND s.madrasah_id = ps.madrasah_id
+                             WHERE ps.user_id = u.id AND ps.madrasah_id = $1)`, [mid, login]);
+        if (old.length) {
+          const { rows } = await query(
+            `UPDATE users SET password_hash = $3, active = true, session_version = session_version + 1
+             WHERE id = $1 AND madrasah_id = $2 RETURNING *`, [old[0].id, mid, hashPassword(b.password)]);
+          await setChildren(rows[0].id, mid, children);
+          res.status(201).json(toClient(rows[0], { [String(rows[0].id)]: children }));
+          return;
+        }
         if (await loginTaken(mid, login)) { res.status(409).json({ error: TAKEN }); return; }
         const { rows } = await query(
           `INSERT INTO users (madrasah_id, login, password_hash, role) VALUES ($1, $2, $3, 'parent') RETURNING *`,
