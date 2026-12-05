@@ -57,6 +57,7 @@ export default function ParentLogin({ student, students, bare = false }) {
   const settings = useSettings();
   const { user } = useAuth();
   const [logins, setLogins] = useState(null);
+  const [allParents, setAllParents] = useState([]); // every parent login here — to spot a username already used
   const [editing, setEditing] = useState(null); // null | 'new' | login id
   const [form, setForm] = useState({ login: '', password: '', studentIds: [] });
   const [busy, setBusy] = useState(false);
@@ -66,8 +67,11 @@ export default function ParentLogin({ student, students, bare = false }) {
   const [copied, setCopied] = useState(false);
 
   const load = useCallback(async () => {
-    try { setLogins((await getUsers()).filter(u => u.role === 'parent' && u.studentIds.includes(student.id))); }
-    catch { setLogins([]); }
+    try {
+      const parents = (await getUsers()).filter(u => u.role === 'parent');
+      setAllParents(parents);
+      setLogins(parents.filter(u => u.studentIds.includes(student.id)));
+    } catch { setLogins([]); }
   }, [student.id]);
   useEffect(() => { load(); }, [load]);
 
@@ -122,7 +126,17 @@ export default function ParentLogin({ student, students, bare = false }) {
   // The children shown as tick boxes: this student, their brothers and sisters, and anyone already linked.
   const candidates = [student, ...family];
   form.studentIds.forEach(id => { if (!candidates.some(c => c.id === id)) { const s = students.find(x => x.id === id); if (s) candidates.push(s); } });
-  const canSave = form.login.trim() && form.studentIds.length && (editing === 'new' ? form.password.length >= 8 : (form.password === '' || form.password.length >= 8));
+  // A new login whose username another family's login already uses (with children still on it):
+  // offer to add these children to that login instead — the parent keeps their password.
+  const typed = form.login.trim().toLowerCase();
+  const existing = editing === 'new' && typed
+    ? allParents.find(l => l.login === typed && l.studentIds.some(id => students.some(s => s.id === id)))
+    : null;
+  function addToExisting() {
+    const ids = [...new Set([...existing.studentIds, ...form.studentIds])];
+    return run(() => updateUser(existing.id, { studentIds: ids }));
+  }
+  const canSave = !existing && form.login.trim() && form.studentIds.length && (editing === 'new' ? form.password.length >= 8 : (form.password === '' || form.password.length >= 8));
 
   return (
     <div style={{ marginBottom: bare ? 0 : 16 }}>
@@ -183,6 +197,15 @@ export default function ParentLogin({ student, students, bare = false }) {
           <div style={{ fontSize: 11.5, color: 'var(--text-soft)' }}>
             After saving, you'll get a message with the link, code, username and password to send to the parent. They'll see attendance, fees, finished reports and Qur'aan progress, and can report an absence.
           </div>
+          {existing && (
+            <div style={{ background: 'var(--amber-light, #fef3c7)', borderRadius: 'var(--r-md)', padding: '10px 12px', fontSize: 12.5 }}>
+              <div style={{ marginBottom: 8 }}>
+                <strong>{existing.login}</strong> already has a parent login, for {existing.studentIds.filter(id => students.some(s => s.id === id)).map(nameOf).join(', ')}.
+                Add {student.forename} to it — the parent signs in with the password they already have.
+              </div>
+              <button className="btn btn-primary btn-sm" onClick={addToExisting} disabled={busy}>Add {student.forename} to this login</button>
+            </div>
+          )}
           {error && <div style={{ fontSize: 12.5, color: 'var(--red)' }}>{error}</div>}
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
             <button className="btn btn-primary btn-sm" onClick={save} disabled={busy || !canSave}><Save size={12} />{busy ? 'Saving…' : editing === 'new' ? 'Create login' : 'Save'}</button>
