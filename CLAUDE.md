@@ -481,7 +481,9 @@ codebase (one codebase, not a fork).
   phones, the Stats computer shot, `SCHOOL_PARTS` — "Try the school demo" + "Message us to start", since schools can't sign
   themselves up until stage 5), the video, What everyone gets, Made for everyone (head · teachers · parents · pupils), Your
   records stay yours, three prices side by side (the chosen door's lit), FAQ, the final card with all three demos.
-  `/maktab`, `/darul-uloom` and `/schools` open the same page on that door (App.js; counted as their own paths). The
+  `/maktab`, `/darul-uloom` and `/schools` open the same page on that door (App.js; counted as their own paths) and are
+  their own pages to Google: own canonical, title and description (`DOORS` in `public/index.html`, `window.SEO_TITLE` kept by
+  branding.js) and in `public/sitemap.xml`; every other front-page address points its canonical to www.suhuf.uk/. The
   **sign-in page** (`Login.js`, `.signin-*` in index.css) matches it (the owner's pick, A with the website's gradient): a split
   card on a soft gradient — a gradient side with the Arabic name (Suhuf's, or the madrasah's once the device knows its code),
   the form beside it, the code box tinted; on phones the side is a band on top. Shown at `/about`, and at `/` to anyone not signed
