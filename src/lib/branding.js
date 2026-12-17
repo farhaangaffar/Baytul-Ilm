@@ -33,8 +33,9 @@ export function setBranding(s) {
     feeAuto: typeof s.feeAuto === 'boolean' ? s.feeAuto : current.feeAuto,
   };
   try { localStorage.setItem(CACHE_KEY, JSON.stringify(current)); } catch {}
-  // Before a madrasah is chosen (the front page, which search engines read) keep the full title.
-  if (typeof document !== 'undefined') document.title = isNeutralBranding() ? `${APP_NAME} — madrasah management app` : current.schoolName;
+  // Before a madrasah is chosen (the front page, which search engines read) keep the full title —
+  // a door's own (/maktab, /darul-uloom, /schools — set in public/index.html) on those pages.
+  if (typeof document !== 'undefined') document.title = isNeutralBranding() ? (window.SEO_TITLE || `${APP_NAME} — madrasah management app`) : current.schoolName;
 }
 
 // money(12.5) → "£12.50"; money(15, 0) → "£15"

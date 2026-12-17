@@ -13,14 +13,31 @@
     <meta property="og:url" content="https://www.suhuf.uk/" />
     <!-- The one address search engines should list for each public page (Google Search Console flagged duplicates):
          the front page is the same at /, /about, /?signin, /?ref=… and the old vercel.app address — all point to
-         www.suhuf.uk/; /privacy, /terms and /dpa point to themselves. Set before the app loads, so crawlers always see it. -->
+         www.suhuf.uk/; /privacy, /terms, /dpa and the three doors (/maktab, /darul-uloom, /schools) point to themselves,
+         and each door has its own title and description (window.SEO_TITLE, kept by src/lib/branding.js). Set before the
+         app loads, so crawlers always see it. -->
     <link rel="canonical" id="canonical" href="https://www.suhuf.uk/" />
     <script>
       try {
         var p = location.pathname.replace(/\/+$/, '');
-        if (p === '/privacy' || p === '/terms' || p === '/dpa') {
+        var DOORS = {
+          '/maktab': ["Suhuf for maktabs — registers, fees, Hifdh and Qur'aan progress, reports",
+            "A simple app for evening and weekend maktabs: one-tap registers, fees, Hifdh and Qur'aan lessons, behaviour, AI-written reports and a parent portal. Free for 6 months, then £20 a month."],
+          '/darul-uloom': ["Suhuf for Darul Ulooms and Aalimiyyah courses — timetable, exams, boarding, fees",
+            "Run a Darul Uloom or Aalimiyyah course in one app: Aalim years and books, timetable, lessons covered, exams and report cards, boarding, fees and a parent portal. Free for 6 months."],
+          '/schools': ["Suhuf for schools — Islamic Studies tracker for surahs, du'aas and practicals",
+            "Track every pupil's surahs, du'aas and practicals in your school's Islamic Studies department: year plan, assessments, reports, homework and quizzes, pupil and parent logins. First term free."]
+        };
+        if (p === '/privacy' || p === '/terms' || p === '/dpa' || DOORS[p]) {
           document.getElementById('canonical').href = 'https://www.suhuf.uk' + p;
           document.querySelector('meta[property="og:url"]').content = 'https://www.suhuf.uk' + p;
+        }
+        if (DOORS[p]) {
+          window.SEO_TITLE = DOORS[p][0];
+          document.title = DOORS[p][0];
+          document.querySelector('meta[name="description"]').content = DOORS[p][1];
+          document.querySelector('meta[property="og:title"]').content = DOORS[p][0];
+          document.querySelector('meta[property="og:description"]').content = DOORS[p][1];
         }
       } catch (e) {}
     </script>
