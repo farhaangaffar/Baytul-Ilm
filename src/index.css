@@ -1285,31 +1285,47 @@ button.ss-line { cursor: pointer; }
 .ss-counts b { font-family: var(--font-num); }
 .ss-counts b.r { color: var(--red-text); } .ss-counts b.a { color: var(--amber-text); }
 .ss-chev-space { width: 16px; flex: none; }
-/* The sign-in page (Login.js): the website's soft gradient behind a split card — a gradient side with the name, the form
-   beside it (the owner's pick, A); on phones the side is a short band on top. */
-.signin-page { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px;
-  background: radial-gradient(closest-side at 15% 20%, rgba(47,128,237,0.14), transparent 70%), radial-gradient(closest-side at 85% 30%, rgba(151,203,97,0.22), transparent 70%),
-    radial-gradient(closest-side at 50% 95%, rgba(253,221,62,0.14), transparent 70%), var(--page); }
-.signin-shell { width: 100%; max-width: 760px; display: grid; grid-template-columns: 1fr 1.1fr; background: #fff; border-radius: 24px; overflow: hidden;
-  box-shadow: 0 24px 60px -28px rgba(17,24,39,0.35), 0 0 0 1px rgba(17,24,39,0.04); }
-.signin-shell.wide { max-width: 860px; }
-.signin-side { padding: 34px 28px; display: flex; flex-direction: column; justify-content: center; gap: 10px; color: var(--ink);
-  background: radial-gradient(circle at 0% 0%, rgba(255,255,255,0.7), transparent 45%), linear-gradient(150deg, #e3eefd 0%, #eaf4e0 60%, #fbf3d2 100%); }
-.signin-ar { font-family: 'Amiri', serif; font-size: 64px; line-height: 1.1; color: var(--teal-dark); }
-.signin-name { font-weight: 700; font-size: 20px; }
-.signin-side p { margin: 0; color: #4b5563; font-size: 14px; line-height: 1.5; }
-.signin-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-.signin-chips span { background: rgba(255,255,255,0.8); border-radius: 99px; padding: 5px 11px; font-size: 12px; font-weight: 700; color: var(--teal-dark); }
-.signin-foot { padding-top: 14px; font-size: 12px; color: #6b7280; }
-.signin-form { padding: 30px 28px; text-align: center; display: flex; flex-direction: column; justify-content: center; }
-.signin-code input { background: var(--teal-faint) !important; box-shadow: inset 0 0 0 1px #cfe0f8; font-weight: 600; }
+/* The sign-in page (Login.js), in the front page's Paper & ink look (the owner's pick, Dec 2026): warm paper behind a split
+   card — a navy side with the faint gold star pattern and the Arabic name in gold (the front page's one navy band), the
+   form on white beside it in Inter, headings in Fraunces, a deep green Sign in; on phones the side is a short band on top. */
+.signin-page { --font: 'Inter', system-ui, sans-serif; --lp-green: #1E5B45; --lp-navy: #0C1B2A; --lp-gold: #E8C47C; --lp-line: #E7E0D1;
+  min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; font-family: var(--font);
+  background: radial-gradient(closest-side at 15% 15%, rgba(30,91,69,0.07), transparent 70%), radial-gradient(closest-side at 85% 85%, rgba(232,196,124,0.16), transparent 70%), #FAF7F0; color: #1F2A24; }
+.signin-shell { width: 100%; max-width: 780px; display: grid; grid-template-columns: 1fr 1.1fr; background: #fff; border-radius: 20px; overflow: hidden;
+  box-shadow: 0 30px 70px -34px rgba(40,50,40,0.45), 0 0 0 1px var(--lp-line); }
+.signin-shell.wide { max-width: 880px; }
+.signin-side { position: relative; padding: 36px 30px; display: flex; flex-direction: column; justify-content: center; gap: 10px; color: #F3EFE6; overflow: hidden;
+  background: radial-gradient(80% 70% at 85% 10%, #16324A, transparent), var(--lp-navy); }
+.signin-side::before { content: ''; position: absolute; inset: 0; opacity: 0.08; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23E8C47C' stroke-width='1.2'%3E%3Cpath d='M40 4l10 26 26 10-26 10-10 26-10-26L4 40l26-10z'/%3E%3Ccircle cx='40' cy='40' r='14'/%3E%3C/g%3E%3C/svg%3E"); }
+.signin-side > * { position: relative; }
+.signin-ar { font-family: 'Amiri', serif; font-size: 64px; line-height: 1.1; color: var(--lp-gold); }
+.signin-name { font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: 26px; letter-spacing: -0.01em; color: #F7F1E3; }
+.signin-side p { margin: 0; color: #C3CCD5; font-size: 14.5px; line-height: 1.55; }
+.signin-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.signin-chips span { background: rgba(255,255,255,0.06); box-shadow: inset 0 0 0 1px rgba(232,196,124,0.3); border-radius: 99px; padding: 5px 11px; font-size: 12px; font-weight: 600; color: var(--lp-gold); }
+.signin-foot { padding-top: 14px; font-size: 12px; color: #8C99A6; }
+.signin-form { padding: 34px 30px; text-align: center; display: flex; flex-direction: column; justify-content: center; }
+.signin-title { font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: 28px; letter-spacing: -0.015em; text-align: left; margin: 0 0 18px; color: #1F2A24; }
+.signin-form .form-group label { color: #5B665F; }
+.signin-form input { border-radius: 10px !important; }
+.signin-form input:focus { border-color: var(--lp-green) !important; box-shadow: 0 0 0 3px rgba(30,91,69,0.12) !important; }
+.signin-code input { background: #F5F1E7 !important; box-shadow: inset 0 0 0 1px var(--lp-line); font-weight: 600; }
+.signin-form .btn { border-radius: 12px; font-family: var(--font); font-weight: 600; }
+.signin-form .btn-primary { background: var(--lp-green); border-color: var(--lp-green); color: #fff; }
+.signin-form .btn-primary:hover { background: #164534; border-color: #164534; }
+.signin-form .btn-primary.signin-start { background: #fff; color: var(--lp-green); box-shadow: inset 0 0 0 1.5px var(--lp-green); }
+.signin-form .btn-primary.signin-start:hover { background: #EEF4F0; }
+.signin-form .demo-role-icon { background: var(--lp-green) !important; }
 @media (max-width: 700px) {
   .signin-shell, .signin-shell.wide { grid-template-columns: 1fr; max-width: 420px; }
   .signin-side { padding: 20px 22px; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
-  .signin-ar { font-size: 32px; }
+  .signin-ar { font-size: 34px; }
+  .signin-name { font-size: 21px; }
   .signin-side p { flex-basis: 100%; }
   .signin-chips, .signin-foot { display: none; }
-  .signin-form { padding: 22px 20px; }
+  .signin-form { padding: 24px 20px; }
+  .signin-title { font-size: 24px; margin-bottom: 14px; }
 }
 .ss-pdf { margin-top: 10px; width: 100%; justify-content: center; background: #fff; }
 /* "Who's signing in?" on the sign-in page: the pupils who used this device, as boxes (devicePupils.js). */
