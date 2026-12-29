@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Check, ChevronRight, X } from 'lucide-react';
-import { getUsers, getTeachers, addStudent, deleteStudent, getDefaultWeeklyFee, getTimetable, getPupilLogins } from '../lib/store';
+import { Check, ChevronRight, X, MessageCircle, PlayCircle } from 'lucide-react';
+import { getUsers, getTeachers, addStudent, deleteStudent, getDefaultWeeklyFee, getTimetable, getPupilLogins, addClass, deleteClass } from '../lib/store';
+import { WHATSAPP_NUMBER, APP_NAME } from '../lib/branding';
 import { useAuth } from '../lib/AuthContext';
 import { appNavigate } from './BackToExit';
 
@@ -25,6 +26,8 @@ export function markStudiesVisited(code) { if (code) write(key(code, 'studies'),
 export function markMarksImported(code) { if (code) write(key(code, 'marks'), '1'); }
 
 const MADE_UP = 'Made-up student to try the app';
+// "Try it first": with no classes yet, the made-up students go into this class, removed with them.
+const PRACTICE = 'Practice class';
 const isMadeUp = s => (s.notes || '').startsWith(MADE_UP);
 const PRETEND = [['Adam', 'Example'], ['Yusuf', 'Sample'], ['Maryam', 'Example'], ['Ibrahim', 'Test'], ['Aisha', 'Sample'], ['Zaid', 'Test']];
 const PRETEND_DU = [['Adam', 'Example'], ['Yusuf', 'Sample'], ['Ibrahim', 'Test'], ['Zaid', 'Example'], ['Bilal', 'Sample'], ['Hamza', 'Test']];
@@ -56,11 +59,12 @@ export default function GettingStarted({ students, classes, onChanged }) {
   // A few made-up students, spread over the classes, to try attendance, fees and records with.
   const madeUp = students.filter(isMadeUp);
   const real = students.length - madeUp.length;
-  const addPretend = async () => {
+  const addPretend = async (thenRegister = false) => {
     setBusy(true);
     try {
       const fee = await getDefaultWeeklyFee().catch(() => undefined);
-      const names = classes.map(c => c.name);
+      if (!classes.length) await addClass({ name: PRACTICE, quranType: 'nazira' });
+      const names = classes.length ? classes.map(c => c.name) : [PRACTICE];
       const enrollDate = new Date().toISOString().slice(0, 10);
       const list = isDarulUloom ? PRETEND_DU : PRETEND;
       for (let i = 0; i < list.length; i++) {
@@ -68,11 +72,16 @@ export default function GettingStarted({ students, classes, onChanged }) {
           ...(fee ? { weeklyFee: Number(fee) } : {}), notes: `${MADE_UP} — delete before adding your real students.` });
       }
     } catch {}
-    setBusy(false); onChanged?.();
+    setBusy(false);
+    if (thenRegister) { appNavigate(navigate, '/attendance'); return; }
+    onChanged?.();
   };
   const removePretend = async () => {
     setBusy(true);
     for (const s of madeUp) { try { await deleteStudent(s.id); } catch {} }
+    // The practice class goes too, once nobody real is in it.
+    const practice = classes.find(c => c.name === PRACTICE);
+    if (practice && !students.some(s => s.class === PRACTICE && !isMadeUp(s))) { try { await deleteClass(practice.id); } catch {} }
     setBusy(false); onChanged?.();
   };
   const studentsStep = { label: 'Add your students', path: '/students', done: real > 0 && !madeUp.length,
@@ -80,7 +89,7 @@ export default function GettingStarted({ students, classes, onChanged }) {
       ? `${madeUp.length} made-up students are in to try things with (surnames Example, Sample, Test). Remove them before adding your real students.`
       : 'Type them in, or paste from a spreadsheet (Students → Import)',
     extra: madeUp.length ? { label: busy ? 'Removing…' : 'Remove the made-up students', onClick: removePretend }
-      : classes.length ? { label: busy ? 'Adding…' : 'Try it with 6 made-up students', onClick: addPretend } : null };
+      : classes.length ? { label: busy ? 'Adding…' : 'Try it with 6 made-up students', onClick: () => addPretend() } : null };
   const settingsStep = { label: 'Set your fees, days and reports', sub: 'Fee, how often you charge, which days you\'re open, and how often reports are made', path: '/settings', done: !!read(key(code, 'settings')) };
   const loginsStep = { label: 'Give your teachers logins', sub: 'One for each teacher, or one shared login for each class — whichever suits you', done: teacherLogins,
     choices: [{ label: 'Teacher logins', path: '/classes?tab=teachers' }, { label: 'Class logins', path: '/classes?tab=classes' }] };
@@ -104,13 +113,13 @@ export default function GettingStarted({ students, classes, onChanged }) {
   ] : isDarulUloom ? [
     settingsStep,
     { label: 'Add your staff', sub: 'Teachers and other staff — first, so each class, year and book can be given its teacher', path: '/classes?tab=teachers', done: teacherCount > 0 },
-    { label: 'Add your classes', sub: 'Hifz, Nazarah, Qaa\'idah… — any class that isn\'t an Aalim year', path: '/classes?tab=classes', done: noOthers || classes.some(c => !c.courseOrder),
+    { label: 'Add your classes', sub: 'Hifz, Nazarah, Qaa\'idah… — any class that isn\'t an Aalim year', path: '/classes?tab=classes', done: noOthers || classes.some(c => !c.courseOrder && c.name !== PRACTICE),
       extra: { label: "We don't have any", onClick: () => { write(key(code, 'no_other_classes'), '1'); setNoOthers(true); } } },
     { label: 'Set up your Aalim years and books', sub: 'Your own year names and books — or start from the usual years and classical Islamic core texts and change them', path: '/course', done: classes.some(c => c.courseOrder) },
     { label: 'Make your timetable', sub: 'Your periods and times, then which book each class has when — fill one day and copy it', path: '/timetable', done: hasTimetable },
     studentsStep, duLoginsStep,
   ] : [
-    { label: 'Add your teachers, then your classes', sub: 'Teachers first, so each new class can be given its teacher', path: '/classes?tab=teachers', done: classes.length > 0 },
+    { label: 'Add your teachers, then your classes', sub: 'Teachers first, so each new class can be given its teacher', path: '/classes?tab=teachers', done: classes.some(c => c.name !== PRACTICE) },
     { label: 'Set your fees and madrasah days', sub: 'Default fee, how often you charge, and which days you\'re open', path: '/settings', done: !!read(key(code, 'settings')) },
     { ...studentsStep, label: 'Add your children' },
     loginsStep,
@@ -118,6 +127,14 @@ export default function GettingStarted({ students, classes, onChanged }) {
   const left = steps.filter(s => !s.done).length;
   if (!left) return null;
   const hide = () => { write(key(code, 'hidden'), '1'); setHidden(true); };
+  // "Two ways to start" (the design review: a new head's first minutes should be a win, not a list of chores) — until
+  // there are real children: we set it up for them (WhatsApp to Suhuf, the message written with their name and code), or
+  // a practice class with 6 made-up children and straight to today's register (not a school — no registers there).
+  const kindWord = isSchool ? 'school' : isDarulUloom ? 'Darul Uloom' : 'madrasah';
+  const listWord = isSchool ? 'pupils' : 'children';
+  const setUpHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    `Salaam, I've just signed up ${user?.madrasah?.name || `our ${kindWord}`} on ${APP_NAME} (code: ${code}). Could you set us up? I'll send our list of ${listWord} and classes.`)}`;
+  const showStart = real === 0 && !madeUp.length;
 
   return (
     <div className="card" style={{ marginBottom: 20, borderLeft: '4px solid var(--blue)' }}>
@@ -125,7 +142,31 @@ export default function GettingStarted({ students, classes, onChanged }) {
         <div className="card-title">Getting started</div>
         <button className="btn btn-icon btn-sm" onClick={hide} title="Hide this" aria-label="Hide getting started"><X size={14} /></button>
       </div>
-      <div className="card-sub" style={{ marginBottom: 12 }}>{left} step{left === 1 ? '' : 's'} left to get everything ready.</div>
+      {showStart && (<>
+        <div className="card-sub" style={{ marginBottom: 10 }}>Two ways to start:</div>
+        <div style={{ display: 'grid', gap: 8, marginBottom: 16 }}>
+          <a className="line-row gs-start" href={setUpHref} target="_blank" rel="noopener noreferrer">
+            <MessageCircle size={18} color="var(--green-text)" />
+            <span className="gs-start-text">
+              <span className="line-row-name">We'll set it up for you</span>
+              <span className="line-row-sub">Send us your list of {listWord} on WhatsApp — a spreadsheet, or a photo of your register — and we'll put everything in.</span>
+            </span>
+            <ChevronRight size={16} color="var(--text-soft)" />
+          </a>
+          {!isSchool && (
+            <button type="button" className="line-row gs-start" disabled={busy} onClick={() => addPretend(true)}>
+              <PlayCircle size={18} color="var(--blue)" />
+              <span className="gs-start-text">
+                <span className="line-row-name">{busy ? 'Getting it ready…' : 'Try it first — takes 2 minutes'}</span>
+                <span className="line-row-sub">We'll add 6 made-up children{classes.length ? '' : ' in a practice class'} and open today's register. Remove them in one tap when you're ready.</span>
+              </span>
+              <ChevronRight size={16} color="var(--text-soft)" />
+            </button>
+          )}
+        </div>
+        <div className="card-sub" style={{ marginBottom: 12 }}>Or do it yourself — {left} step{left === 1 ? '' : 's'}:</div>
+      </>)}
+      {!showStart && <div className="card-sub" style={{ marginBottom: 12 }}>{left} step{left === 1 ? '' : 's'} left to get everything ready.</div>}
       <div style={{ display: 'grid', gap: 8 }}>
         {steps.map((s, i) => {
           const Row = s.choices ? 'div' : 'button';
