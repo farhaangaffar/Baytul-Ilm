@@ -23,6 +23,7 @@ function feesForHead() {
 
 const HEAD = {
   '/': { title: 'Dashboard', steps: [
+    'Just started? "Getting started" at the top: tap "We\'ll set it up for you" to send us your list on WhatsApp, or "Try it first" for 6 made-up children and today\'s register.',
     'The boxes on top: children, classes, and this year\'s attendance and fees still owed.',
     'Tap "View all" on a box to go to that page.',
     'The charts show this week\'s attendance and this month\'s (or term\'s) fees.',
@@ -273,6 +274,7 @@ const SCHOOL_HEAD = {
     '"Download all stats as a PDF" saves everything — all four lists, every year group and form — for the year chosen, as one document to share.',
   ] },
   '/': { title: 'Dashboard', steps: [
+    'Just started? "Getting started" at the top: tap "We\'ll set it up for you" to send us your list of pupils on WhatsApp, or follow the steps.',
     'The boxes on top: pupils, classes, and how much of this year\'s surahs, du\'aas and practicals are achieved or being worked towards.',
     'Each class has a line with its year group, teacher and a bar — green achieved, amber completed with help. Tap it to open the class on Islamic Studies.',
     'At the bottom, "Recommend Suhuf": send your link to another school or madrasah — you get a month free for each one that signs up.',

@@ -1430,3 +1430,10 @@ button.ss-line { cursor: pointer; }
 .im-table td.inc { background: var(--red-light); color: var(--red-text); }
 .im-table td.nas { background: #eef1f5; color: var(--text-soft); }
 @media (max-width: 520px) { .im-val { grid-template-columns: 1fr; } .im-col { grid-template-columns: 1fr; } .im-col > span[aria-hidden] { display: none; } }
+
+/* Getting started's "Two ways to start" (GettingStarted.js): two lines, words wrapping under the title. */
+.line-row.gs-start { align-items: flex-start; background: #fff; text-decoration: none; }
+.line-row.gs-start > svg { margin-top: 2px; flex-shrink: 0; }
+.gs-start-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.gs-start-text .line-row-name { white-space: normal; }
+.gs-start-text .line-row-sub { white-space: normal; font-size: 12.5px; color: var(--text-muted); line-height: 1.45; }

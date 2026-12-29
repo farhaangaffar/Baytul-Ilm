@@ -149,7 +149,9 @@ function ReportShowcase() {
 // Who made it (the owner's own words and photo, public/landing/farhaan.jpg) and the live figures from /api/public-stats —
 // every real madrasah and school added up, never one place's. With no figures (offline, an error) the line just isn't shown.
 function MadeBy() {
-  const [n, setN] = useState(null);
+  // Shown straight away (the real totals on 29 Dec 2026), then replaced by the live ones — a slow or sleeping database
+  // never leaves the line empty.
+  const [n, setN] = useState({ children: 389, teachers: 33, families: 104, pupils: 207 });
   useEffect(() => {
     let live = true;
     fetch('/api/public-stats').then(r => (r.ok ? r.json() : null)).then(d => { if (live && d && d.children) setN(d); }).catch(() => {});

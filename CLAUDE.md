@@ -527,7 +527,10 @@ codebase (one codebase, not a fork).
   (`src/components/GettingStarted.js`: teachers then classes → Settings (fees, days) → children → logins, with a
   choice of Teacher logins / Class logins (`/classes?tab=teachers|classes` opens that tab);
   ticks itself, can be hidden). A Darul Uloom gets its own order: Settings → teachers → classes (with "We don't
-  have any") → Aalim years & books → timetable → students → logins. The students step offers "Try it with 6 made-up students"
+  have any") → Aalim years & books → timetable → students → logins. Until there are real children it opens with **"Two ways to start"** (the design review, Dec 2026 — a first win, not chores):
+  "We'll set it up for you" (WhatsApp to `WHATSAPP_NUMBER`, the message written with the madrasah's name and code) and, not for a
+  school, "Try it first" (6 made-up children — in a **Practice class** made for them when there are no classes — then straight to
+  Attendance; removing the made-up students removes the Practice class too, and it never ticks "Add your classes"). The students step offers "Try it with 6 made-up students"
   (notes start "Made-up student to try the app"; they don't tick the step; "Remove the made-up students" deletes them).
   **In a Darul Uloom, the staff list is "Staff", not "Teachers"** (the owner's wish — not everyone on it teaches): menu and
   page "Classes & Staff" (`duLabel` in `Layout.js`), the Staff tab, "Add staff", Attendance → Children | Staff, Getting
