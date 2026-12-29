@@ -286,3 +286,116 @@
   .lp-made-photo { max-width: 240px; margin: 0 auto; }
   .lp-made-figs { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* ——— Paper & ink (the owner's pick of three looks, Dec 2026) ———
+   Warm paper, deep green ink, a book-style serif (Fraunces) for headings and Inter for reading — the name Suhuf means pages.
+   One navy-and-gold band (Who made Suhuf) carries the Islamic star pattern. Front page only: the app keeps its own look.
+   The app's colour names are re-pointed inside .lp, so every older section takes the new colours too. */
+.lp { --ink: #1F2A24; --text: #1F2A24; --text-muted: #5B665F; --page: #F2EDE2; --page-dark: #E8E1D2; --blue: #1E5B45;
+  --green-light: #E3EFE8; --green-text: #1E5B45; --font: 'Inter', system-ui, sans-serif;
+  --lp-green: #1E5B45; --lp-green-dark: #164534; --lp-cream: #FAF7F0; --lp-line: #E7E0D1; --lp-serif: 'Fraunces', Georgia, serif;
+  --lp-navy: #0C1B2A; --lp-gold: #E8C47C;
+  background: var(--lp-cream); }
+.lp h1, .lp h2, .lp .lp-door3 h3, .lp .lp-q button, .lp .lp-plan2 h3, .lp-made-fig strong { font-family: var(--lp-serif); font-weight: 500; letter-spacing: -0.015em; }
+.lp h2 { font-size: clamp(28px, 3.6vw, 40px) !important; line-height: 1.12; }
+.lp-nav { background: rgba(250,247,240,0.9); border-bottom-color: var(--lp-line); }
+.lp-brand { font-family: var(--lp-serif); font-weight: 600; font-size: 20px; }
+.lp-brand-ar { color: var(--lp-green); font-size: 27px; }
+.lp-btn { border-radius: 12px; font-weight: 600; }
+.lp-btn-primary { background: var(--lp-green); box-shadow: 0 8px 20px -8px rgba(30,91,69,0.55); }
+.lp-btn-primary:hover { background: var(--lp-green-dark); }
+.lp-btn-light { background: #fff; color: var(--lp-green) !important; box-shadow: inset 0 0 0 1px #CFC7B6; }
+.lp-btn-quiet { background: transparent; color: var(--ink) !important; box-shadow: inset 0 0 0 1px #CFC7B6; }
+.lp-btn-quiet:hover { background: #fff; }
+.lp-btn-ghost { background: transparent; box-shadow: inset 0 0 0 1px var(--lp-line); }
+.lp-btn-gold { background: var(--lp-gold); color: var(--lp-navy) !important; }
+.lp-tag { color: var(--lp-green); letter-spacing: 0.12em; font-size: 12.5px; }
+
+/* Hero: the words on the left, a computer and a phone on the right (the door's own screens on its link). */
+.lp-hero3 { max-width: 1320px; margin: 0 auto; padding: 60px 24px 48px; display: grid; grid-template-columns: 0.88fr 1.3fr; gap: 44px; align-items: center; }
+.lp-eyebrow { font-size: 12.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--lp-green); font-weight: 600; }
+.lp-hero3 h1 { font-size: clamp(40px, 5.4vw, 66px); line-height: 1.03; letter-spacing: -0.025em; margin: 18px 0 0; text-wrap: balance; }
+.lp-hero3 h1 em { font-style: italic; color: var(--lp-green); }
+.lp-hero3 .lp-lead { font-size: 18.5px; color: #4A554E; max-width: 480px; margin-top: 22px !important; }
+.lp-hero3 .lp-cta { margin-top: 30px; }
+.lp-hero3 .lp-btn { padding: 15px 24px; font-size: 15px; }
+.lp-hero3-note { margin-top: 22px !important; font-size: 13.5px; color: #7A847D; }
+.lp-hero3-art { position: relative; padding: 0 0 70px 64px; margin-right: -24px; }
+.lp-hero3-desk { border-radius: 14px; background: #fff; padding: 9px; box-shadow: 0 40px 80px -30px rgba(40,50,40,0.38), 0 0 0 1px var(--lp-line); }
+.lp-hero3-desk img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 7px; background: #f1f5f9; }
+.lp-hero3-phone { position: absolute; left: 0; bottom: 0; width: 25%; max-width: 210px; border-radius: 28px; background: var(--ink); padding: 7px;
+  box-shadow: 0 30px 60px -18px rgba(20,30,20,0.55); }
+.lp-hero3-phone img { display: block; width: 100%; height: auto; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 22px; background: #f1f5f9; }
+
+/* The three doors, as calm cards with a coloured mark. */
+.lp-doors3 { max-width: 1320px; margin: 0 auto; padding: 0 24px 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.lp-door3 { display: grid; gap: 6px; align-content: start; background: #fff; border: 1px solid var(--lp-line); border-radius: 16px; padding: 22px 22px 20px;
+  transition: transform .15s, box-shadow .15s, border-color .15s; cursor: pointer; }
+.lp-door3:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -22px rgba(40,50,40,0.35); }
+.lp-door3 i { display: block; width: 34px; height: 3px; border-radius: 2px; margin-bottom: 12px; }
+.lp-door3.blue i { background: #2F6FB5; } .lp-door3.green i { background: var(--lp-green); } .lp-door3.amber i { background: #B7791F; }
+.lp-door3.on { border-color: var(--lp-green); }
+.lp-door3 h3 { font-size: 21px; line-height: 1.2; }
+.lp-door3 p { color: var(--text-muted); font-size: 14px; }
+.lp-door3 .lp-door-price { color: var(--lp-green); }
+.lp-door3 .lp-door-go { color: var(--text-muted); font-weight: 600; }
+
+/* Older sections, in the new paper. */
+.lp-for { border-top-color: var(--lp-line); }
+.lp-switch { background: var(--page); }
+.lp-strip { background: rgba(250,247,240,0.94); border-bottom-color: var(--lp-line); }
+.lp-strip a { background: #fff; box-shadow: inset 0 0 0 1px var(--lp-line); }
+.lp-strip a.active { background: var(--lp-green); color: #fff; box-shadow: none; }
+.lp-phone { background: var(--ink); }
+.lp-feature p, .lp-door-lead { color: #4A554E; }
+.lp-feature-art .lp-phone, .lp-phones .lp-phone { width: 240px; }
+.lp-laptop-screen { background: #fff; padding: 8px; border-radius: 12px; box-shadow: 0 30px 60px -26px rgba(40,50,40,0.38), 0 0 0 1px var(--lp-line); }
+.lp-laptop-base { display: none; }
+.lp-desk-one { grid-template-columns: minmax(0, 860px); }
+.lp-card { background: #fff; box-shadow: inset 0 0 0 1px var(--lp-line); }
+.lp-card-icon { background: var(--green-light); color: var(--lp-green); box-shadow: none; }
+.lp-card h3 { font-family: var(--lp-serif); font-weight: 600; font-size: 18px; }
+.lp-tinted { background: transparent; }
+.lp-show-notes { background: #F2EDE2; box-shadow: inset 0 0 0 1px var(--lp-line); }
+.lp-show-note { border-top-color: var(--lp-line); }
+.lp-show-report { box-shadow: 0 24px 50px -24px rgba(40,50,40,0.32), 0 0 0 1px var(--lp-line); }
+.lp-show-report p { font-family: var(--lp-serif); font-size: 16.5px; line-height: 1.7; color: var(--ink); }
+.lp-show-arrow { background: var(--lp-green); }
+.lp-video-play { background: var(--lp-green); }
+.lp-plan2.blue, .lp-plan2.green, .lp-plan2.amber { background: #fff; border-color: var(--lp-line); }
+.lp-plan2.on.blue, .lp-plan2.on.green, .lp-plan2.on.amber { border-color: var(--lp-green); box-shadow: 0 18px 40px -26px rgba(30,91,69,0.45); }
+.lp-plan2 h3 { text-transform: none; letter-spacing: -0.01em; font-size: 20px; color: var(--ink); }
+.lp-plan-price strong { font-family: var(--lp-serif); font-weight: 500; }
+.lp-q { border-bottom-color: var(--lp-line); }
+.lp-q button { font-size: 18px; }
+.lp-final { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--lp-line); }
+.lp-final p { color: var(--text-muted); }
+.lp-final .lp-btn-white { background: var(--lp-green); color: #fff !important; }
+.lp-final .lp-btn-outline { color: var(--ink) !important; box-shadow: inset 0 0 0 1px #CFC7B6; }
+
+/* The one navy-and-gold band: Who made Suhuf, on the faint star pattern. */
+.lp-band { position: relative; background: radial-gradient(70% 90% at 80% 10%, #16324A, transparent), var(--lp-navy); color: #F3EFE6; margin: 30px 0; overflow: hidden; }
+.lp-band::before { content: ''; position: absolute; inset: 0; opacity: 0.07; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23E8C47C' stroke-width='1.2'%3E%3Cpath d='M40 4l10 26 26 10-26 10-10 26-10-26L4 40l26-10z'/%3E%3Ccircle cx='40' cy='40' r='14'/%3E%3C/g%3E%3C/svg%3E"); }
+.lp-band > * { position: relative; }
+.lp-band .lp-made { padding-top: 72px; padding-bottom: 72px; }
+.lp-band .lp-tag { color: var(--lp-gold); }
+.lp-band h2 { color: #F7F1E3; }
+.lp-band .lp-made-text p { color: #C3CCD5; }
+.lp-band .lp-made-photo img { box-shadow: 0 0 0 1px rgba(232,196,124,0.35), 0 30px 60px -24px rgba(0,0,0,0.7); }
+.lp-band .lp-made-fig { background: rgba(255,255,255,0.06); box-shadow: inset 0 0 0 1px rgba(232,196,124,0.22); }
+.lp-band .lp-made-fig strong { color: var(--lp-gold); font-size: 28px; }
+.lp-band .lp-made-fig span { color: #A9B4C0; }
+
+@media (max-width: 860px) {
+  .lp-hero3 { grid-template-columns: 1fr; padding: 32px 20px 30px; gap: 30px; text-align: left; }
+  .lp-hero3 .lp-cta { flex-direction: column; }
+  .lp-hero3 .lp-btn { width: 100%; }
+  .lp-hero3-art { padding: 0 0 40px 34px; margin-right: 0; }
+  .lp-hero3-phone { width: 34%; border-radius: 20px; padding: 5px; }
+  .lp-hero3-phone img { border-radius: 16px; }
+  .lp-doors3 { grid-template-columns: 1fr; padding: 0 20px 40px; gap: 12px; }
+  .lp-door3 { padding: 18px; }
+  .lp-band .lp-made { padding-top: 48px; padding-bottom: 48px; }
+  .lp-feature-art .lp-phone, .lp-phones .lp-phone { width: 230px; }
+}
