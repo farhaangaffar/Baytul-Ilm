@@ -18,6 +18,7 @@ import { DemoChooser } from '../components/Demo';
 // shows that madrasah's name.
 // A fourth screen, "Try the demo" (also opened by a link ending ?demo), offers a made-up
 // madrasah to look around as its head, a teacher or a parent (components/Demo.js).
+const recoverLink = () => { try { return new URLSearchParams(window.location.search).has('recover'); } catch { return false; } };
 const demoLink = () => { try { return new URLSearchParams(window.location.search).has('demo'); } catch { return false; } };
 // ?demo=darul-uloom opens a made-up full-time Darul Uloom instead (its years, kitaabs and Hifdh class); ?demo=school a
 // school's Islamic Studies department.
@@ -70,7 +71,9 @@ export default function Login({ setupRequired, notice, onSuccess, add = false })
 
   function submitSignIn(e) {
     e.preventDefault();
-    if (!password) return;
+    // The button stays in full colour (a greyed one looked switched off) — say what's missing instead.
+    const missing = !setupRequired && !code.trim() ? 'your school or madrasah code' : !setupRequired && !loginName.trim() ? 'your username or email' : !password ? 'your password' : '';
+    if (missing) { setError(`Type ${missing} first.`); return; }
     run(async () => {
       const result = await login(code.trim().toLowerCase(), loginName, password, add);
       if (add) { // straight into the place just added (its code remembered, so its name and logo show)
@@ -193,15 +196,16 @@ export default function Login({ setupRequired, notice, onSuccess, add = false })
             )}
             {field(setupRequired ? 'School password' : 'Password', password, setPassword, { id: 'signin-password', type: 'password', autoComplete: 'current-password', autoFocus: setupRequired })}
             {error && <div style={{ fontSize: 12.5, color: 'var(--red)', marginBottom: 14, textAlign: 'left' }}>{error}</div>}
-            {submitBtn(<LogIn size={14} />, 'Sign in', 'Signing in…', !password || (!setupRequired && (!loginName || !code.trim())))}
+            {submitBtn(<LogIn size={14} />, 'Sign in', 'Signing in…', false)}
             {add && <a href="/" style={{ ...linkBtn, display: 'inline-block', marginTop: 14, textDecoration: 'underline' }}>Cancel</a>}
-            {!add && !setupRequired && (
+            {/* The platform owner's recovery is only at /?signin&recover — never shown to parents, teachers and pupils. */}
+            {!add && !setupRequired && recoverLink() && (
               <button type="button" onClick={() => switchMode('recover')} style={{ ...linkBtn, marginTop: 14 }}>
-                Forgot the platform owner password?
+                Reset the platform owner password
               </button>
             )}
             {!add && !setupRequired && (
-              <div style={{ fontSize: 11.5, color: 'var(--text-soft)', marginTop: 6 }}>Everyone else: ask your school or madrasah office to reset your password.</div>
+              <div style={{ fontSize: 12, color: 'var(--text-soft)', marginTop: 12 }}>Forgotten your password? Ask your school or madrasah office to reset it.</div>
             )}
             {/* Only on a device that isn't any madrasah's yet, so a madrasah's own people
                 don't see it; the ?demo link works anywhere. */}

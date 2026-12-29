@@ -476,17 +476,23 @@ codebase (one codebase, not a fork).
 - **Front page** (`src/pages/Landing.js`, `src/landing.css`, screenshots in `public/landing/`
   taken from the demos as "Madrasatul Huda" — the school ones as "Huda Academy", `school-*.jpg`). **Redesigned as a whole** (the
   owner's pick, A — "one page, three doors"): the hero's three equal doors — Maktab (blue) · Darul Uloom & Aalimiyyah (green) ·
-  School Islamic Studies (amber), each a screenshot, a line and its price — then `#for`, a switch showing one door's own
+  School Islamic Studies (amber), each a screenshot, a line and its price. **The hero's words are per door** (`HERO`: "Less
+  paperwork. More time teaching." at /, each door's own on its link — a door's link opens at the top, not scrolled down), then
+  the centrepiece **`ReportShowcase`** (`#reports`, not on the school door — school reports have no AI): a teacher's rough
+  notes for the month → the report parents get (made up, the demo's Ibrahim Rahman; the AI reads lesson notes, Qur'aan progress
+  and behaviour — never claim attendance), then `#for`, a switch showing one door's own
   features at a time (maktab: the five feature rows with the pinned strip; Darul Uloom: phones, computers, `DU_PARTS`; school:
   phones, the Stats computer shot, `SCHOOL_PARTS` — "Try the school demo" + "Message us to start", since schools can't sign
-  themselves up until stage 5), the video, What everyone gets, Made for everyone (head · teachers · parents · pupils), Your
-  records stay yours, three prices side by side (the chosen door's lit), FAQ, the final card with all three demos.
+  themselves up until stage 5), the video, What everyone gets, three prices side by side (the chosen door's lit), six FAQ questions, the final card with
+  all three demos (cut down Dec 2026: no repeated sections — the maktab's rows no longer include AI reports, the showcase has it).
   `/maktab`, `/darul-uloom` and `/schools` open the same page on that door (App.js; counted as their own paths) and are
   their own pages to Google: own canonical, title and description (`DOORS` in `public/index.html`, `window.SEO_TITLE` kept by
   branding.js) and in `public/sitemap.xml`; every other front-page address points its canonical to www.suhuf.uk/. The
   **sign-in page** (`Login.js`, `.signin-*` in index.css) matches it (the owner's pick, A with the website's gradient): a split
   card on a soft gradient — a gradient side with the Arabic name (Suhuf's, or the madrasah's once the device knows its code),
-  the form beside it, the code box tinted; on phones the side is a band on top. Shown at `/about`, and at `/` to anyone not signed
+  the form beside it, the code box tinted; on phones the side is a band on top. The Sign in button is never greyed (it says
+  what's missing instead); "Reset the platform owner password" shows only at **/?signin&recover** — everyone else sees "Forgotten
+  your password? Ask your school or madrasah office". Shown at `/about`, and at `/` to anyone not signed
   in on a device with no madrasah code (no `?m=`, `?demo`, `?signin`) — staff and parents never
   see it. "Sign in" → `/?signin`. Never names Baytul 'Ilm; price is "free for 6 months, then
   £20 a month or £200 a year" for up to 200 children — more than 200: "message us"; a Darul Uloom £50 a month or £500 a

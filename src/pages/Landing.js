@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { BookOpen, Sparkles, Users, CheckSquare, PoundSterling, FileSpreadsheet, Smartphone, Shield,
   KeyRound, ChevronDown, Check, LogIn, PlayCircle, MessageCircle, Rocket, Library, CalendarClock,
   GraduationCap, BedDouble, Wrench, BookMarked, ClipboardCheck, BarChart3, ListChecks, Link2, HeartHandshake, ArrowDown } from 'lucide-react';
@@ -30,6 +30,13 @@ const DOORS = [
   { key: 'darul-uloom', path: '/darul-uloom', title: 'Darul Uloom & Aalimiyyah', sub: 'Full-time or part-time Aalim courses', price: 'Free for 6 months, then £50 a month', img: '/landing/du-timetable.jpg', tone: 'green' },
   { key: 'schools', path: '/schools', title: 'School Islamic Studies', sub: "A primary or secondary school's department", price: 'First term free, then from £500 a year', img: '/landing/school-studies.jpg', tone: 'amber' },
 ];
+// The hero's words: one line everyone understands at "/", and each door's own on its link (the ad points at a door).
+const HERO = {
+  all: { h1: 'Less paperwork. More time teaching.', lead: "Registers, Qur'aan progress, fees, and reports that write themselves — on every teacher's phone. For maktabs, Darul Ulooms and schools' Islamic Studies departments." },
+  maktab: { h1: 'No more paper registers or fees in a notebook', lead: "Registers, Hifdh and Qur'aan progress, fees, and reports that write themselves — on every teacher's phone, with a portal for parents." },
+  'darul-uloom': { h1: 'Your whole Darul Uloom, in one place', lead: 'Timetable, exams and report cards, boarding and fees in instalments — every year, period and mark set your way.' },
+  schools: { h1: 'Track Islamic Studies like you track Maths', lead: "Surahs, du'aas and practicals by year group, homework and quizzes, and reports parents can see — one form or several." },
+};
 const doorFromPath = () => (DOORS.find(d => d.path === window.location.pathname.replace(/\/$/, '')) || {}).key;
 
 // A maktab: its five main features, each with a phone screenshot (the strip pins under the top bar as they scroll past).
@@ -39,12 +46,6 @@ const FEATURES = [
     title: 'Every lesson, every child, every juz',
     text: "Record Hifdh Jadeed, Muraaja'ah Qareebah and Muraaja'ah by surah and ayah or in juz quarters — or Naazhirah and Qaa'idah lessons — in a couple of taps. Grade each one and add lesson notes.",
     points: ["Hifdh, Naazhirah and Qaa'idah, or a mix in one class", "Juz-by-juz progress and percentage of the Qur'aan", '"Same as last time" and "Until new lesson" shortcuts'],
-  },
-  {
-    key: 'ai', icon: Sparkles, img: '/landing/report.jpg', tag: 'AI reports',
-    title: 'Reports that write themselves',
-    text: "Suhuf reads the teacher's lesson notes, Qur'aan progress and behaviour records, and drafts a warm, accurate report paragraph in seconds. Check it, change any words, and add it to the report.",
-    points: ['Monthly or termly reports, as PDFs with your logo', 'Uses exact figures — never made-up progress', 'Download a whole class at once'],
   },
   {
     key: 'attendance', icon: CheckSquare, img: '/landing/attendance.jpg', tag: 'Registers',
@@ -96,22 +97,54 @@ const EVERYONE = [
   [Smartphone, 'An app on every phone', 'Installs from the browser on iPhone and Android. Nothing to download from an app store.'],
   [KeyRound, 'Logins for everyone', 'The head, each teacher and each family — and pupils at a school — see only what they should.'],
   [FileSpreadsheet, 'Bring your spreadsheet', 'Paste or upload the list you already have; Suhuf works out the columns.'],
-  [Shield, 'Your records stay yours', 'Kept separate and private, and downloadable whenever you like.'],
+  [Shield, 'Your records stay yours', 'Kept separate and private, encrypted on the way, and yours to download whenever you like.'],
   [HeartHandshake, 'Help getting set up', 'Message us any time — we\'ll help you get going.'],
 ];
 
 const FAQ = [
   ['Do teachers, parents and pupils need to download anything?', "No. Suhuf works in the phone's browser and can be added to the home screen like an app in a few seconds — on iPhone and Android. It works on computers too."],
-  ['How do we start?', "Tap Start free, choose Maktab, Darul Uloom or School, enter your details, and you're in straight away — no card needed. A maktab or Darul Uloom is free for 6 months; a school has the first term free (four forms of entry or more: message us and we'll set you up)."],
-  ['How long does it take to set up?', 'Most are up and running in an afternoon: add your classes, paste in your children from a spreadsheet, and give teachers their logins. We\'ll help you get started.'],
-  ['We already have our children in a spreadsheet. Can we use it?', "Yes — paste the rows or upload the file. Suhuf works out the columns (names, classes, dates of birth, parents' details), lets you check everything, and adds them all at once. A school can bring in its Islamic Studies tracker sheets too."],
-  ['How does the AI report work?', "For a maktab or Darul Uloom: it reads that child's lesson notes, Qur'aan progress and behaviour records, and drafts a short report paragraph. You can edit every word, and nothing reaches parents until you add it. Schools' reports are figures only — no AI."],
-  ['Who can see our data?', "Only you. Each madrasah's or school's records are kept completely separate; teachers only see their own classes, parents only their own children, pupils only their own work. You can download everything at any time."],
-  ['What does it cost?', 'A maktab: free for 6 months, then £20 a month or £200 a year for up to 200 children. A Darul Uloom or Aalimiyyah course: free for 6 months, then £50 a month or £500 a year for up to 500 students. A school: the first term free, then £500 a year for one form of entry, £800 for two, £1,000 for three — four or more, message us. Bigger than that? Call or message us. No contract; leave whenever you like.'],
-  ["We're a Darul Uloom, or we teach an Aalimiyyah course. Does it work for us?", 'Yes — full-time or part-time. You get everything a maktab has, plus the Aalim years and their books, a timetable, exams and report cards, boarding (if you have boarders), fees in instalments and a maintenance list — all set up your way. Try the Darul Uloom demo to see it.'],
-  ["We're a school. Can it run our Islamic Studies department?", "Yes — primary or secondary. Your own lists of surahs, du'aas and practicals for each year group, termly assessments and reports, homework and quizzes with pupils' own logins, and stats comparing year groups and forms. Try the school demo, then tap Start free — the first term is free."],
+  ['How do we start, and how long does it take?', "Tap Start free, choose what you run, and you're in straight away — no card needed. Most are running in an afternoon: add your classes, bring in your children from a spreadsheet, give teachers their logins. Stuck? Message us and we'll help."],
+  ['We already have our children in a spreadsheet. Can we use it?', "Yes — paste the rows or upload the file. Suhuf works out the columns, lets you check everything, and adds them all at once. A school can bring in its Islamic Studies tracker sheets too."],
+  ['Who can see our data?', "Only you. Each madrasah's or school's records are kept completely separate; teachers see only their own classes, parents only their own children, pupils only their own work. You can download everything at any time."],
+  ['What does it cost?', 'A maktab: free for 6 months, then £20 a month or £200 a year for up to 200 children. A Darul Uloom or Aalimiyyah course: free for 6 months, then £50 a month or £500 a year for up to 500 students. A school: the first term free, then £500 a year for one form of entry, £800 for two, £1,000 for three — four or more, message us. No contract; leave whenever you like.'],
   ['What if we stop using it?', 'Download a full backup and a spreadsheet first; then your information is deleted. Nothing is held back.'],
 ];
+
+// The centrepiece (the "wow"): what the teacher typed during the month, and the report Suhuf wrote from it. Made up —
+// the maktab demo's Ibrahim Rahman.
+const NOTES = [
+  ['3 Nov', 'Hifdh Jadeed Al-Mulk 1–8 · Good', 'bit rushed on 5'],
+  ['10 Nov', "Muraaja'ah Juz 28 · Weak", 'forgot Al-Hashr 18–24, revise at home'],
+  ['17 Nov', 'Hifdh Jadeed Al-Mulk 9–20 · Good', ''],
+  ['24 Nov', "Muraaja'ah Juz 28 · Good", 'much better, fluent'],
+];
+const REPORT = "Ibrahim has had a very good month. He began Surah Al-Mulk and has learnt aayahs 1–20, and his recitation is becoming more confident. His Muraaja'ah of Juz 28 was weak at the start of the month, but after revising at home it is now fluent — well done. Please keep listening to him revise Juz 28 each evening.";
+function ReportShowcase() {
+  return (
+    <section id="reports" className="lp-section lp-show">
+      <div className="lp-center">
+        <div className="lp-tag"><Sparkles size={15} />Reports that write themselves</div>
+        <h2>Teachers jot a few words. Parents get a proper report.</h2>
+        <p className="lp-door-lead">Suhuf reads the month's lesson notes, Qur'aan progress and behaviour records, and writes the report for you. The teacher checks it, changes any words, and adds it — nothing reaches parents before that.</p>
+      </div>
+      <div className="lp-show-pair">
+        <div className="lp-show-card lp-show-notes">
+          <div className="lp-show-label">What the teacher typed this month</div>
+          {NOTES.map(([d, what, note]) => (
+            <div key={d} className="lp-show-note"><span className="lp-show-date">{d}</span><span><strong>{what}</strong>{note && <em> — {note}</em>}</span></div>
+          ))}
+        </div>
+        <div className="lp-show-arrow" aria-hidden="true"><Sparkles size={18} /></div>
+        <div className="lp-show-card lp-show-report">
+          <div className="lp-show-label">The report parents get · written in seconds</div>
+          <div className="lp-show-child">Ibrahim Rahman · November</div>
+          <p>{REPORT}</p>
+          <div className="lp-show-foot">With attendance and your logo · as a PDF · in the parents' app</div>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 // A computer screen.
 function Laptop({ src, alt }) {
@@ -154,7 +187,8 @@ function MaktabFeatures() {
   }, []);
   useEffect(() => {
     const b = active && document.querySelector(`.lp-strip a[href="#${active}"]`);
-    if (b) b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    const strip = b && b.parentElement;
+    if (strip && strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: b.offsetLeft - (strip.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
   }, [active]);
   return (
     <div className="lp-features">
@@ -219,17 +253,26 @@ function SchoolFeatures() {
 
 export default function Landing({ onSignIn }) {
   const [door, setDoor] = useState(() => doorFromPath() || 'maktab');
+  const hero = HERO[doorFromPath() || 'all'];
   const [open, setOpen] = useState(0);
   const [legal, setLegal] = useState(null);
   const videoRef = useRef(null);
   const [playing, setPlaying] = useState(false);
   const videoCounted = useRef(false); // count the video once per visit (/video in Vercel's visitor counts)
   useEffect(() => { countVisit(window.location.pathname); }, []);
-  // Opened on a door's own link (suhuf.uk/schools): straight to that door.
-  useEffect(() => { if (doorFromPath()) document.getElementById('for')?.scrollIntoView(); }, []);
+  // A door's own link (suhuf.uk/schools) opens at the top: the hero's words are that door's own, then its features.
   const signIn = e => { e.preventDefault(); onSignIn(); };
   // Choosing a door shows its features and scrolls to them.
+  const switchTop = useRef(null);
+  useLayoutEffect(() => {
+    const el = document.getElementById('for');
+    if (switchTop.current == null || !el) return;
+    const moved = el.getBoundingClientRect().top - switchTop.current;
+    switchTop.current = null;
+    if (Math.abs(moved) > 1) window.scrollBy(0, moved);
+  }, [door]);
   const choose = (key, scroll = true) => {
+    if (!scroll) switchTop.current = document.getElementById('for')?.getBoundingClientRect().top ?? null;
     setDoor(key);
     if (scroll) requestAnimationFrame(() => document.getElementById('for')?.scrollIntoView({ behavior: 'smooth' }));
   };
@@ -251,8 +294,9 @@ export default function Landing({ onSignIn }) {
       <section className="lp-hero2">
         <div className="lp-hero2-text">
           <div className="lp-pill">For Islamic education in the UK</div>
-          <h1>Everything your madrasah or Islamic Studies department runs on, in one simple app</h1>
-          <p className="lp-lead">Registers, Qur'aan progress, reports, homework and a portal for parents — made for maktabs, Darul Ulooms and schools alike. Choose what you run:</p>
+          <h1>{hero.h1}</h1>
+          <p className="lp-lead">{hero.lead}</p>
+          <p className="lp-choose">Choose what you run:</p>
         </div>
         <div className="lp-doors">
           {DOORS.map(d => (
@@ -269,12 +313,13 @@ export default function Landing({ onSignIn }) {
         </div>
         <ul className="lp-ticks lp-ticks-center">
           <li><Check size={15} />Free to start</li>
-          <li><Check size={15} />No app store needed</li>
-          <li><Check size={15} />Set up in an afternoon</li>
+          <li><Check size={15} />Nothing to download</li>
+          <li><Check size={15} />Built inside a working UK madrasah</li>
         </ul>
       </section>
 
       <main>
+        {door !== 'schools' && <ReportShowcase />}
         <section id="for" className="lp-for">
           <div className="lp-switch" role="tablist" aria-label="What you run">
             {DOORS.map(d => (
@@ -313,28 +358,6 @@ export default function Landing({ onSignIn }) {
         <section className="lp-section lp-tinted">
           <h2 className="lp-center">What everyone gets</h2>
           <Grid parts={EVERYONE} />
-        </section>
-
-        <section className="lp-section">
-          <h2 className="lp-center">Made for everyone who uses it</h2>
-          <div className="lp-grid lp-grid-4">
-            {[['The head', ['Every class and child in one place', 'Reports in minutes, not evenings', 'Logins you control']],
-              ['Teachers', ['Their classes on their phone', 'Only their own classes', 'Lessons, marks and homework']],
-              ['Parents', ["Their child's progress", 'Reports when they\'re ready', 'Homework and quiz scores']],
-              ['Pupils (schools)', ['Their homework and links', 'Quizzes, marked straight away', 'Their own marks']]].map(([who, list]) => (
-              <div key={who} className="lp-card lp-who"><h3>{who}</h3><ul className="lp-points">{list.map(x => <li key={x}><Check size={15} />{x}</li>)}</ul></div>
-            ))}
-          </div>
-        </section>
-
-        <section className="lp-section lp-trust">
-          <div className="lp-card-icon lp-big"><Shield size={22} /></div>
-          <h2>Your records stay yours</h2>
-          <p>Each madrasah's and school's information is kept completely separate and private. Passwords are never stored readable, everything travels encrypted, and you can download all of it whenever you like. Suhuf was built inside a working UK madrasah and is used there every day.</p>
-          <div className="lp-trust-links">
-            <button type="button" onClick={() => setLegal('privacy')}>Privacy policy</button>
-            <button type="button" onClick={() => setLegal('terms')}>Terms of use</button>
-          </div>
         </section>
 
         <section id="pricing" className="lp-section">
