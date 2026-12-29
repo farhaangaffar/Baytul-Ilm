@@ -32,10 +32,17 @@ const DOORS = [
 ];
 // The hero's words: one line everyone understands at "/", and each door's own on its link (the ad points at a door).
 const HERO = {
-  all: { h1: 'Less paperwork. More time teaching.', lead: "Registers, Qur'aan progress, fees, and reports that write themselves — on every teacher's phone. For maktabs, Darul Ulooms and schools' Islamic Studies departments." },
-  maktab: { h1: 'No more paper registers or fees in a notebook', lead: "Registers, Hifdh and Qur'aan progress, fees, and reports that write themselves — on every teacher's phone, with a portal for parents." },
-  'darul-uloom': { h1: 'Your whole Darul Uloom, in one place', lead: 'Timetable, exams and report cards, boarding and fees in instalments — every year, period and mark set your way.' },
-  schools: { h1: 'Track Islamic Studies like you track Maths', lead: "Surahs, du'aas and practicals by year group, homework and quizzes, and reports parents can see — one form or several." },
+  all: { h1: 'Less paperwork.', h1b: 'More time teaching.', lead: "Registers, Qur'aan progress, fees, and reports that write themselves — on every teacher's phone. For maktabs, Darul Ulooms and schools' Islamic Studies departments." },
+  maktab: { h1: 'No more paper registers', h1b: 'or fees in a notebook.', lead: "Registers, Hifdh and Qur'aan progress, fees, and reports that write themselves — on every teacher's phone, with a portal for parents." },
+  'darul-uloom': { h1: 'Your whole Darul Uloom,', h1b: 'in one place.', lead: 'Timetable, exams and report cards, boarding and fees in instalments — every year, period and mark set your way.' },
+  schools: { h1: 'Track Islamic Studies', h1b: 'like you track Maths.', lead: "Surahs, du'aas and practicals by year group, homework and quizzes, and reports parents can see — one form or several." },
+};
+// The hero's screens: a computer and a phone, for the page (/) or the door chosen by its link.
+const HERO_ART = {
+  all: ['/landing/desk-dashboard.jpg', '/landing/attendance.jpg'],
+  maktab: ['/landing/desk-dashboard.jpg', '/landing/quran.jpg'],
+  'darul-uloom': ['/landing/du-desk-timetable.jpg', '/landing/du-exams.jpg'],
+  schools: ['/landing/school-desk-stats.jpg', '/landing/school-studies.jpg'],
 };
 const doorFromPath = () => (DOORS.find(d => d.path === window.location.pathname.replace(/\/$/, '')) || {}).key;
 
@@ -159,7 +166,8 @@ function MadeBy() {
   }, []);
   const fig = (v, word) => <div className="lp-made-fig"><strong>{v.toLocaleString('en-GB')}</strong><span>{word}</span></div>;
   return (
-    <section id="about" className="lp-section lp-made">
+    <section id="about" className="lp-band">
+      <div className="lp-section lp-made">
       <div className="lp-made-photo"><img src="/landing/farhaan.jpg" alt="Farhaan, who made Suhuf" loading="lazy" width="560" height="700" /></div>
       <div className="lp-made-text">
         <div className="lp-tag"><HeartHandshake size={15} />Who made {APP_NAME}</div>
@@ -174,7 +182,8 @@ function MadeBy() {
             {n.pupils > 0 && fig(n.pupils, 'pupils')}
           </div>
         )}
-        <div className="lp-cta"><WhatsApp className="lp-btn lp-btn-primary">Message me on WhatsApp</WhatsApp></div>
+        <div className="lp-cta"><WhatsApp className="lp-btn lp-btn-gold">Message me on WhatsApp</WhatsApp></div>
+      </div>
       </div>
     </section>
   );
@@ -287,7 +296,8 @@ function SchoolFeatures() {
 
 export default function Landing({ onSignIn }) {
   const [door, setDoor] = useState(() => doorFromPath() || 'maktab');
-  const hero = HERO[doorFromPath() || 'all'];
+  const heroDoor = doorFromPath() || 'all';
+  const hero = HERO[heroDoor];
   const [open, setOpen] = useState(0);
   const [legal, setLegal] = useState(null);
   const videoRef = useRef(null);
@@ -325,31 +335,33 @@ export default function Landing({ onSignIn }) {
         <a href="/" className="lp-btn lp-btn-ghost" onClick={signIn}><LogIn size={15} />Sign in</a>
       </header>
 
-      <section className="lp-hero2">
-        <div className="lp-hero2-text">
-          <div className="lp-pill">For Islamic education in the UK</div>
-          <h1>{hero.h1}</h1>
+      <section className="lp-hero3">
+        <div className="lp-hero3-text">
+          <div className="lp-eyebrow">Made by a madrasah, for madaaris</div>
+          <h1>{hero.h1}<br /><em>{hero.h1b}</em></h1>
           <p className="lp-lead">{hero.lead}</p>
-          <p className="lp-choose">Choose what you run:</p>
+          <div className="lp-cta">
+            <a href={`/?start${heroDoor === 'darul-uloom' ? '=darul-uloom' : heroDoor === 'schools' ? '=school' : ''}`} className="lp-btn lp-btn-primary"><Rocket size={16} />Start free</a>
+            <a href={`/?demo${heroDoor === 'darul-uloom' ? '=darul-uloom' : heroDoor === 'schools' ? '=school' : ''}`} className="lp-btn lp-btn-quiet"><PlayCircle size={17} />Try the demo</a>
+          </div>
+          <p className="lp-hero3-note">Used every day at Baytul 'Ilm Madrasah · free to start · nothing to download</p>
         </div>
-        <div className="lp-doors">
-          {DOORS.map(d => (
-            <a key={d.key} href={d.path} className={`lp-door ${d.tone} ${door === d.key ? 'on' : ''}`} onClick={e => { e.preventDefault(); choose(d.key); }}>
-              <div className="lp-door-shot"><img src={d.img} alt="" loading="eager" width="390" height="844" /></div>
-              <div className="lp-door-text">
-                <h3>{d.title}</h3>
-                <p>{d.sub}</p>
-                <span className="lp-door-price">{d.price}</span>
-                <span className="lp-door-go">See how it works <ArrowDown size={14} /></span>
-              </div>
-            </a>
-          ))}
+        <div className="lp-hero3-art" aria-hidden="true">
+          <div className="lp-hero3-desk"><img src={HERO_ART[heroDoor][0]} alt="" loading="eager" width="1440" height="900" /></div>
+          <div className="lp-hero3-phone"><img src={HERO_ART[heroDoor][1]} alt="" loading="eager" width="390" height="844" /></div>
         </div>
-        <ul className="lp-ticks lp-ticks-center">
-          <li><Check size={15} />Free to start</li>
-          <li><Check size={15} />Nothing to download</li>
-          <li><Check size={15} />Built inside a working UK madrasah</li>
-        </ul>
+      </section>
+
+      <section className="lp-doors3" aria-label="Choose what you run">
+        {DOORS.map(d => (
+          <a key={d.key} href={d.path} className={`lp-door3 ${d.tone} ${door === d.key ? 'on' : ''}`} onClick={e => { e.preventDefault(); choose(d.key); }}>
+            <i aria-hidden="true" />
+            <h3>{d.title}</h3>
+            <p>{d.sub}</p>
+            <span className="lp-door-price">{d.price}</span>
+            <span className="lp-door-go">See how it works <ArrowDown size={14} /></span>
+          </a>
+        ))}
       </section>
 
       <main>

@@ -473,6 +473,13 @@ codebase (one codebase, not a fork).
   (like `db/migrate-011-madaaris.sql`) are **run by hand, deliberately**, after a Backup,
   on each database before the code needing them is deployed there — the API answers
   503 until `madaaris` exists (`api/router.js`).
+- **Front page look — Paper & ink** (the owner's pick of three, Dec 2026; `src/landing.css` end): warm paper (#FAF7F0), deep
+  green ink (#1E5B45), Fraunces (book-style serif, loaded in `public/index.html`) for headings and Inter for reading — the
+  front page only, the app keeps Comfortaa. The app's colour names (`--ink`, `--blue`, `--page`…) are re-pointed inside `.lp`.
+  The hero is words left (headline + an italic green second line, `HERO.h1b`), a big computer screen and a phone right
+  (`HERO_ART`, per door; the maktab computer shot is `desk-dashboard.jpg` from the maktab demo as "Madrasatul Huda"), then
+  the three doors as calm white cards with a coloured mark (`.lp-door3`). One **navy-and-gold band** with a faint star
+  pattern carries Who made Suhuf (`.lp-band`) — keep it the only dark part.
 - **Front page** (`src/pages/Landing.js`, `src/landing.css`, screenshots in `public/landing/`
   taken from the demos as "Madrasatul Huda" — the school ones as "Huda Academy", `school-*.jpg`). **Redesigned as a whole** (the
   owner's pick, A — "one page, three doors"): the hero's three equal doors — Maktab (blue) · Darul Uloom & Aalimiyyah (green) ·
