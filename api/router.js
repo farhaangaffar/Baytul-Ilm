@@ -45,6 +45,7 @@ const routes = {
   'school-stats': require('../server/routes/school-stats'),
   users: require('../server/routes/users'),
   heads: require('../server/routes/heads'),
+  'public-stats': require('../server/routes/public-stats'),
 };
 
 // The route comes from the rewrite's ?route= parameter; the original path is a
