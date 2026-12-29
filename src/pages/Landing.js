@@ -146,6 +146,38 @@ function ReportShowcase() {
   );
 }
 
+// Who made it (the owner's own words and photo, public/landing/farhaan.jpg) and the live figures from /api/public-stats —
+// every real madrasah and school added up, never one place's. With no figures (offline, an error) the line just isn't shown.
+function MadeBy() {
+  const [n, setN] = useState(null);
+  useEffect(() => {
+    let live = true;
+    fetch('/api/public-stats').then(r => (r.ok ? r.json() : null)).then(d => { if (live && d && d.children) setN(d); }).catch(() => {});
+    return () => { live = false; };
+  }, []);
+  const fig = (v, word) => <div className="lp-made-fig"><strong>{v.toLocaleString('en-GB')}</strong><span>{word}</span></div>;
+  return (
+    <section id="about" className="lp-section lp-made">
+      <div className="lp-made-photo"><img src="/landing/farhaan.jpg" alt="Farhaan, who made Suhuf" loading="lazy" width="560" height="700" /></div>
+      <div className="lp-made-text">
+        <div className="lp-tag"><HeartHandshake size={15} />Who made {APP_NAME}</div>
+        <h2>Made by a madrasah, for madaaris</h2>
+        <p>Assalaamu alaikum, I'm Farhaan. I built {APP_NAME} for our own madrasah, Baytul 'Ilm, to get registers, Qur'aan progress and fees off paper and give our teachers their evenings back. I also work in an Islamic school, so I built the Islamic Studies side for departments like mine.</p>
+        <p>Every feature is used in a real classroom before it reaches you. Get stuck, and you'll be messaging me — not a call centre.</p>
+        {n && (
+          <div className="lp-made-figs">
+            {fig(n.children, 'children')}
+            {fig(n.teachers, 'teachers')}
+            {n.families > 0 && fig(n.families, 'families')}
+            {n.pupils > 0 && fig(n.pupils, 'pupils')}
+          </div>
+        )}
+        <div className="lp-cta"><WhatsApp className="lp-btn lp-btn-primary">Message me on WhatsApp</WhatsApp></div>
+      </div>
+    </section>
+  );
+}
+
 // A computer screen.
 function Laptop({ src, alt }) {
   return (
@@ -354,6 +386,8 @@ export default function Landing({ onSignIn }) {
             )}
           </div>
         </section>
+
+        <MadeBy />
 
         <section className="lp-section lp-tinted">
           <h2 className="lp-center">What everyone gets</h2>

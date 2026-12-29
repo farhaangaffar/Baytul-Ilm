@@ -494,7 +494,10 @@ codebase (one codebase, not a fork).
   what's missing instead); "Reset the platform owner password" shows only at **/?signin&recover** — everyone else sees "Forgotten
   your password? Ask your school or madrasah office". Shown at `/about`, and at `/` to anyone not signed
   in on a device with no madrasah code (no `?m=`, `?demo`, `?signin`) — staff and parents never
-  see it. "Sign in" → `/?signin`. Never names Baytul 'Ilm; price is "free for 6 months, then
+  see it. "Sign in" → `/?signin`. Names Baytul 'Ilm only in **Who made Suhuf** (`MadeBy`, `#about`, after the video — the owner's choice, Dec 2026: their
+  photo `public/landing/farhaan.jpg`, "I'm Farhaan", their words, live figures from **`/api/public-stats`** — children,
+  teachers, families, pupils added up over every real madrasah and school, never a demo, a switched-off one or made-up
+  students, never one place's; cached an hour — and "Message me on WhatsApp"); price is "free for 6 months, then
   £20 a month or £200 a year" for up to 200 children — more than 200: "message us"; a Darul Uloom £50 a month or £500 a
   year for up to 500 students — more: call or message us (the pricing card shows both plans side by side; also in the
   terms' Cost section and on the sign-up page). When a feature changes a lot, retake its screenshot. Under the hero, a **demo video** (`#video`: `public/landing/suhuf-demo.mp4` + `.webm` fallback, poster `suhuf-demo-poster.jpg`; 49 s, phone-shaped, recorded from the maktab demo as "Madrasatul Huda" with captions; `preload="none"`, a centred "Watch" button; plays counted once as `/video`). The parent portal and
