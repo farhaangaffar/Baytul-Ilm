@@ -69,7 +69,7 @@ export function DemoChooser({ current, kind = 'maktab' }) {
             style={{ display: 'flex', gap: 12, alignItems: 'flex-start', textAlign: 'left', width: '100%', padding: '14px 14px', borderRadius: 14,
               border: `1px solid ${here ? 'var(--green)' : '#dfe3e8'}`, background: here ? 'var(--green-light)' : 'var(--surface)',
               cursor: busy || here ? 'default' : 'pointer', fontFamily: 'var(--font)', color: 'var(--text)', opacity: busy && busy !== role ? 0.6 : 1 }}>
-            <span style={{ flexShrink: 0, width: 38, height: 38, borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--ink)', color: '#fff' }}>
+            <span className="demo-role-icon" style={{ flexShrink: 0, width: 38, height: 38, borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--ink)', color: '#fff' }}>
               <Icon size={18} />
             </span>
             <span style={{ minWidth: 0 }}>

@@ -495,8 +495,9 @@ codebase (one codebase, not a fork).
   `/maktab`, `/darul-uloom` and `/schools` open the same page on that door (App.js; counted as their own paths) and are
   their own pages to Google: own canonical, title and description (`DOORS` in `public/index.html`, `window.SEO_TITLE` kept by
   branding.js) and in `public/sitemap.xml`; every other front-page address points its canonical to www.suhuf.uk/. The
-  **sign-in page** (`Login.js`, `.signin-*` in index.css) matches it (the owner's pick, A with the website's gradient): a split
-  card on a soft gradient — a gradient side with the Arabic name (Suhuf's, or the madrasah's once the device knows its code),
+  **sign-in page** (`Login.js`, `.signin-*` in index.css) matches it (Paper & ink since Dec 2026): a split
+  card on warm paper — a navy side with the faint gold star pattern and the Arabic name in gold, a Fraunces "Sign in" heading, a green
+  Sign in button and an outlined Start free; earlier: a gradient side with the Arabic name (Suhuf's, or the madrasah's once the device knows its code),
   the form beside it, the code box tinted; on phones the side is a band on top. The Sign in button is never greyed (it says
   what's missing instead); "Reset the platform owner password" shows only at **/?signin&recover** — everyone else sees "Forgotten
   your password? Ask your school or madrasah office". Shown at `/about`, and at `/` to anyone not signed

@@ -145,7 +145,7 @@ export default function Login({ setupRequired, notice, onSuccess, add = false })
 
         {mode === 'demo' && (
           <>
-            <div style={{ fontWeight: 700, fontSize: 18, marginBottom: 4 }}>Try the demo</div>
+            <div className="signin-title" style={{ textAlign: 'center', marginBottom: 4 }}>Try the demo</div>
             <div style={{ fontSize: 12.5, color: 'var(--text-muted)', marginBottom: 16 }}>
               A made-up {{ darul_uloom: 'Darul Uloom', school: 'school' }[demoKind()] || 'madrasah'}, just for you. Change anything — it's deleted after a day. Who would you like to be?
             </div>
@@ -156,7 +156,8 @@ export default function Login({ setupRequired, notice, onSuccess, add = false })
 
         {mode === 'signin' && (
           <form onSubmit={submitSignIn}>
-            {add && <div style={{ fontWeight: 700, fontSize: 18, marginBottom: 4, textAlign: 'left' }}>Add another madrasah or school</div>}
+            {add ? <div className="signin-title" style={{ marginBottom: 4 }}>Add another madrasah or school</div>
+              : !setupRequired && <h1 className="signin-title">Sign in</h1>}
             {add && <div style={{ fontSize: 12.5, color: 'var(--text-muted)', marginBottom: 16, textAlign: 'left' }}>Sign in with the code, username and password from that place. You stay signed in to this one too.</div>}
             {notice && <div style={{ fontSize: 12.5, background: 'var(--red-light)', color: 'var(--red-text)', borderRadius: 'var(--r-md)', padding: '8px 12px', marginBottom: 14, textAlign: 'left' }}>{notice}</div>}
             {setupRequired ? (
@@ -210,7 +211,7 @@ export default function Login({ setupRequired, notice, onSuccess, add = false })
             {/* Only on a device that isn't any madrasah's yet, so a madrasah's own people
                 don't see it; the ?demo link works anywhere. */}
             {!add && !setupRequired && !getMadrasahCode() && (<>
-              <a href="/?start" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center', marginTop: 18, boxSizing: 'border-box', textDecoration: 'none' }}>
+              <a href="/?start" className="btn btn-primary signin-start" style={{ width: '100%', justifyContent: 'center', marginTop: 18, boxSizing: 'border-box', textDecoration: 'none' }}>
                 <Rocket size={14} />New madrasah? Start free
               </a>
               <button type="button" className="btn" onClick={() => switchMode('demo')} style={{ width: '100%', justifyContent: 'center', marginTop: 8 }}>
