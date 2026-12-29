@@ -46,7 +46,7 @@
 
 /* Feature bar: pinned under the top bar while the features scroll past (it's sticky inside
    .lp-features, so it stops following once the features end). */
-.lp-strip { position: sticky; top: 61px; z-index: 15; display: flex; justify-content: center; gap: 8px; padding: 10px 16px;
+.lp-strip { position: sticky; top: 61px; z-index: 15; display: flex; justify-content: safe center; gap: 8px; padding: 10px 16px;
   background: rgba(255,255,255,0.94); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px);
   border-bottom: 1px solid #eef0f4; overflow-x: auto; scrollbar-width: none; }
 .lp-strip::-webkit-scrollbar { display: none; }
@@ -238,7 +238,9 @@
   .lp-phones .lp-phone:not(:first-child) { display: none; }
   .lp-phones .lp-phone { width: 250px; }
   .lp-grid-4 { grid-template-columns: 1fr; }
-  .lp-switch button { padding: 9px 13px; font-size: 13px; }
+  /* Phones: three equal boxes inside the 16px gutter — never wider than the screen (it used to clip both ends). */
+  .lp-switch { display: grid; grid-template-columns: repeat(3, 1fr); width: auto; max-width: none; margin: 0 16px; border-radius: 16px; overflow: visible; }
+  .lp-switch button { padding: 9px 6px; font-size: 13px; line-height: 1.25; white-space: normal; border-radius: 12px; }
 }
 @media (min-width: 861px) and (max-width: 1000px) { .lp-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* A line under a door's buttons (the school door: first term free, the data processing agreement). */

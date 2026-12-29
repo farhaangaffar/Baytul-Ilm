@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { BookOpen, Sparkles, Users, CheckSquare, PoundSterling, FileSpreadsheet, Smartphone, Shield,
   KeyRound, ChevronDown, Check, LogIn, PlayCircle, MessageCircle, Rocket, Library, CalendarClock,
   GraduationCap, BedDouble, Wrench, BookMarked, ClipboardCheck, BarChart3, ListChecks, Link2, HeartHandshake, ArrowDown } from 'lucide-react';
@@ -187,7 +187,8 @@ function MaktabFeatures() {
   }, []);
   useEffect(() => {
     const b = active && document.querySelector(`.lp-strip a[href="#${active}"]`);
-    if (b) b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    const strip = b && b.parentElement;
+    if (strip && strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: b.offsetLeft - (strip.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
   }, [active]);
   return (
     <div className="lp-features">
@@ -262,7 +263,16 @@ export default function Landing({ onSignIn }) {
   // A door's own link (suhuf.uk/schools) opens at the top: the hero's words are that door's own, then its features.
   const signIn = e => { e.preventDefault(); onSignIn(); };
   // Choosing a door shows its features and scrolls to them.
+  const switchTop = useRef(null);
+  useLayoutEffect(() => {
+    const el = document.getElementById('for');
+    if (switchTop.current == null || !el) return;
+    const moved = el.getBoundingClientRect().top - switchTop.current;
+    switchTop.current = null;
+    if (Math.abs(moved) > 1) window.scrollBy(0, moved);
+  }, [door]);
   const choose = (key, scroll = true) => {
+    if (!scroll) switchTop.current = document.getElementById('for')?.getBoundingClientRect().top ?? null;
     setDoor(key);
     if (scroll) requestAnimationFrame(() => document.getElementById('for')?.scrollIntoView({ behavior: 'smooth' }));
   };
